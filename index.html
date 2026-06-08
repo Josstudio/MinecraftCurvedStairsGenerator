@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minecraft Curved Stairs Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Minecraft Curved Stairs Generator</h1>
+        <p>Plan functional curved and spiral staircases for Minecraft Java Edition.</p>
+      </div>
+      <div class="status-pill" id="statusPill">Ready</div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="panel left-panel">
+        <section>
+          <div class="section-title">Shape</div>
+          <label>
+            Stair type
+            <select id="stairType">
+              <option value="quarter">1/4 circle (90 deg)</option>
+              <option value="half">1/2 circle (180 deg)</option>
+              <option value="threeQuarter">3/4 circle (270 deg)</option>
+              <option value="full">Full circle (360 deg)</option>
+              <option value="spiral">Spiral</option>
+              <option value="custom">Custom curve</option>
+            </select>
+          </label>
+          <div class="segmented" role="group" aria-label="Direction">
+            <button type="button" class="active" data-direction="ccw">CCW</button>
+            <button type="button" data-direction="cw">CW</button>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">Coordinates</div>
+          <div class="grid-3">
+            <label>X <input id="originX" type="number" value="0"></label>
+            <label>Y <input id="originY" type="number" value="64"></label>
+            <label>Z <input id="originZ" type="number" value="0"></label>
+          </div>
+          <p class="hint">Click the 2D grid to move the curve center.</p>
+        </section>
+
+        <section>
+          <div class="section-title">Geometry</div>
+          <label>Inner radius <input id="innerRadius" type="number" min="1" value="4"></label>
+          <label>Width <input id="widthBlocks" type="number" min="1" max="16" value="3"></label>
+          <label>Total height <input id="totalHeight" type="number" min="1" max="128" value="8"></label>
+          <label>Turns <input id="turns" type="number" min="1" max="8" step="0.25" value="1"></label>
+          <div class="grid-2">
+            <label>Start angle <input id="startAngle" type="number" value="0"></label>
+            <label>End angle <input id="endAngle" type="number" value="180"></label>
+          </div>
+          <label class="checkbox">
+            <input id="useSlabs" type="checkbox" checked>
+            Use slabs for smoother height transitions
+          </label>
+          <label class="checkbox">
+            <input id="addFrame" type="checkbox" checked>
+            Add outer decorative frame
+          </label>
+          <label class="checkbox">
+            <input id="addFill" type="checkbox">
+            Fill below stair path
+          </label>
+        </section>
+
+        <section>
+          <div class="section-title">Blocks</div>
+          <label>Stairs <select id="stairBlock"></select></label>
+          <label>Slab <select id="slabBlock"></select></label>
+          <label>Frame <select id="frameBlock"></select></label>
+          <label>Fill <select id="fillBlock"></select></label>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-header">
+          <div class="tabs" role="tablist">
+            <button type="button" class="active" data-view="view2d">2D plan</button>
+            <button type="button" data-view="view3d">3D preview</button>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="zoomOut" title="Zoom out">-</button>
+            <span id="zoomLabel">100%</span>
+            <button type="button" id="zoomIn" title="Zoom in">+</button>
+          </div>
+        </div>
+        <div id="view2d" class="view-pane active">
+          <canvas id="planCanvas" width="900" height="620"></canvas>
+        </div>
+        <div id="view3d" class="view-pane">
+          <div id="threeMount" aria-label="3D stair preview"></div>
+        </div>
+      </section>
+
+      <aside class="panel right-panel">
+        <section>
+          <div class="section-title">Build Info</div>
+          <dl class="metrics" id="metrics"></dl>
+        </section>
+
+        <section>
+          <div class="section-title">Validation</div>
+          <div id="validationList" class="validation-list"></div>
+        </section>
+
+        <section>
+          <div class="section-title">Materials</div>
+          <div id="materialsList" class="materials-list"></div>
+        </section>
+
+        <section>
+          <div class="section-title">Shulker Plan</div>
+          <label>Shulker color <select id="shulkerColor"></select></label>
+          <div id="shulkerSummary" class="hint"></div>
+          <div id="shulkerGrid" class="shulker-grid"></div>
+        </section>
+
+        <section>
+          <div class="section-title">Export</div>
+          <div class="export-actions">
+            <button type="button" id="copyCommands">Copy commands</button>
+            <button type="button" id="downloadMcfunction">Download .mcfunction</button>
+          </div>
+          <textarea id="commandsOutput" spellcheck="false"></textarea>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="js/ui.js"></script>
+  </body>
+</html>
